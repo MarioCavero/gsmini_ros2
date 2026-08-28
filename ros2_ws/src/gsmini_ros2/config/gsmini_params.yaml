@@ -1,0 +1,14 @@
+gsmini_publisher:
+  ros__parameters:
+    backend: "ffmpeg"          # "ffmpeg" (steady 25Hz) or "opencv" (simpler, can drop frames)
+    device_name: "GelSight Mini"
+    device_index: -1           # -1 = autodetect via /sys/class/video4linux; set >=0 to force /dev/videoN
+    raw_width: 3280
+    raw_height: 2464
+    framerate: 25
+    output_width: 320          # lower reduces bandwidth/CPU and UDP fragmentation
+    output_height: 240
+    frame_id: "gsmini"
+    topic: "image_raw"
+    # note: the ffmpeg backend always discards a fixed 100-frame warm-up on connect
+    # (hardcoded in gs_sdk's FastCamera.connect(), not currently configurable)
